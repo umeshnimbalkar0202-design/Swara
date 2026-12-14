@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">SWARA</string>
+    <string name="swara_greeting">Hello, Creator. I\'m SWARA. I\'m always ready for you.</string>
+    <string name="swara_subtitle">Personal Neural Companion</string>
+    <string name="accessibility_service_label">SWARA Navigation Assistant</string>
+    <string name="accessibility_service_description">Optional module allowing SWARA to perform owner-requested system navigation actions (Home, Back, Recents, Notifications) when explicitly commanded.</string>
+    <string name="notification_listener_label">SWARA Notification Briefing</string>
+    <string name="swara_notification_channel_name">SWARA Reminders &amp; Alerts</string>
+    <string name="swara_notification_channel_desc">Local reminders and briefings scheduled by the owner via SWARA.</string>
+</resources>

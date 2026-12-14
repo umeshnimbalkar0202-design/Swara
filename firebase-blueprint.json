@@ -1,0 +1,125 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated owner profile and assistant preferences for SWARA",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner"
+        },
+        "ownerName": {
+          "type": "string",
+          "description": "Owner display callsign"
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "description": "Preferred conversation language mode"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": ["userId", "ownerName", "preferredLanguage", "createdAt", "updatedAt"]
+    },
+    "CloudMemory": {
+      "title": "CloudMemory",
+      "description": "Owner-approved persistent assistant memory synced to Firestore",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner"
+        },
+        "title": {
+          "type": "string",
+          "description": "Short memory title"
+        },
+        "content": {
+          "type": "string",
+          "description": "Memory content details"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Preference", "Note", "Command", "Summary"],
+          "description": "Memory category"
+        },
+        "pinned": {
+          "type": "boolean",
+          "description": "Whether the memory is pinned by the owner"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp"
+        }
+      },
+      "required": ["userId", "title", "content", "category", "pinned", "createdAt", "updatedAt"]
+    },
+    "CloudReminder": {
+      "title": "CloudReminder",
+      "description": "Owner reminder synced across sessions",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner"
+        },
+        "title": {
+          "type": "string",
+          "description": "Reminder title"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional reminder notes"
+        },
+        "triggerAtMillis": {
+          "type": "integer",
+          "description": "Scheduled epoch millis"
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Completion state"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp"
+        }
+      },
+      "required": ["userId", "title", "triggerAtMillis", "completed", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Owner profile document scoped strictly to authenticated userId"
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "CloudMemory" },
+      "description": "Owner-approved persistent SWARA memories"
+    },
+    "/users/{userId}/reminders/{reminderId}": {
+      "schema": { "$ref": "CloudReminder" },
+      "description": "Owner scheduled SWARA reminders"
+    }
+  }
+}

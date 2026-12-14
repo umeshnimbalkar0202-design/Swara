@@ -1,0 +1,8 @@
+{
+  "name": "Remix SWARA",
+  "description": "SWARA — Private futuristic personal AI assistant for Android with Gemini AI intelligence, natural female voice interaction, device control, owner security, and private local memory.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
